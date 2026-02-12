@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Love Quiz For Jui 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.quiz-box{
+    background:white;
+    width:400px;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    text-align:center;
+}
+
+h2{
+    color:#ff4b7d;
+}
+
+button{
+    display:block;
+    width:100%;
+    margin:8px 0;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#ff4b7d;
+    color:white;
+    cursor:pointer;
+    font-size:15px;
+}
+
+button:hover{
+    background:#ff2e63;
+}
+
+#result{
+    margin-top:15px;
+    font-weight:bold;
+}
+
+#surprise{
+    display:none;
+    margin-top:20px;
+    padding:15px;
+    background:linear-gradient(45deg,#ff9a9e,#fad0c4);
+    border-radius:15px;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+    from{box-shadow:0 0 10px pink;}
+    to{box-shadow:0 0 25px red;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-box">
+    <h2>How Well Do You Know Koustav? 💘</h2>
+    <div id="question"></div>
+    <div id="options"></div>
+    <div id="result"></div>
+
+    <div id="surprise">
+        🎉 Surprise Unlocked 🎉 <br><br>
+        Jui 💖 You are my forever Valentine!  
+        No quiz can measure how much I love you ❤️  
+    </div>
+</div>
+
+<script>
+const quiz = [
+{
+    question:"What is Koustav's favorite thing about Jui?",
+    options:["Her smile","Her anger","Her food","Her phone"],
+    answer:0
+},
+{
+    question:"When did we first meet?",
+    options:["Random day","Best day ever","I forgot","In dreams"],
+    answer:1
+},
+{
+    question:"Who loves more?",
+    options:["Jui","Koustav","Both equally","Secret answer"],
+    answer:2
+},
+{
+    question:"What makes Koustav happiest?",
+    options:["Money","Games","Jui's message","Sleep"],
+    answer:2
+},
+{
+    question:"Jui is Koustav's ____ ?",
+    options:["Friend","Crush","Forever","Everything"],
+    answer:3
+}
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion(){
+    document.getElementById("result").innerHTML="";
+    let q = quiz[current];
+    document.getElementById("question").innerHTML="<h3>"+q.question+"</h3>";
+
+    let optionsHTML="";
+    q.options.forEach((option,index)=>{
+        optionsHTML+=`<button onclick="checkAnswer(${index})">${option}</button>`;
+    });
+    document.getElementById("options").innerHTML=optionsHTML;
+}
+
+function checkAnswer(index){
+    if(index === quiz[current].answer){
+        score++;
+    }
+    current++;
+
+    if(current < quiz.length){
+        loadQuestion();
+    } else{
+        showResult();
+    }
+}
+
+function showResult(){
+    let percent = (score/quiz.length)*100;
+    document.getElementById("options").innerHTML="";
+    document.getElementById("question").innerHTML="Quiz Completed 💖";
+    document.getElementById("result").innerHTML="You scored "+percent+"%";
+
+    if(percent >= 80){
+        document.getElementById("surprise").style.display="block";
+    } else{
+        document.getElementById("result").innerHTML += "<br>Try again my love 😌";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
